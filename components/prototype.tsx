@@ -15,11 +15,18 @@ import { GestionCitas } from "@/components/screens/gestion-citas";
 import { GestionClientes } from "@/components/screens/gestion-clientes";
 import { GestionServicios } from "@/components/screens/gestion-servicios";
 import { GestionUsuarios } from "@/components/screens/gestion-usuarios";
+import { GestionLanding } from "@/components/screens/gestion-landing";
 import type { AuthenticatedUser } from "@/domain/entities/auth-user";
+import type { LandingContent } from "@/domain/entities/landing-content";
 import type { PrototypeData } from "@/domain/entities/prototype-data";
 
-const SCREENS: Record<ScreenId, React.ComponentType<{ data: PrototypeData }>> = {
-  landing: () => <Landing />,
+type ScreenProps = {
+  data: PrototypeData;
+  landing: LandingContent;
+};
+
+const SCREENS: Record<ScreenId, React.ComponentType<ScreenProps>> = {
+  landing: ({ landing }) => <Landing landing={landing} />,
   login: () => <Login />,
   "registro-cliente": () => <RegistroCliente />,
   "dashboard-cliente": ({ data }) => <DashboardCliente data={data} />,
@@ -33,24 +40,33 @@ const SCREENS: Record<ScreenId, React.ComponentType<{ data: PrototypeData }>> = 
   "gestion-clientes": ({ data }) => <GestionClientes data={data} />,
   "gestion-servicios": ({ data }) => <GestionServicios data={data} />,
   "gestion-usuarios": ({ data }) => <GestionUsuarios data={data} />,
+  "gestion-landing": ({ landing }) => <GestionLanding landing={landing} />,
 };
 
-function PrototypeScreens({ data }: { data: PrototypeData }) {
+function PrototypeScreens({
+  data,
+  landing,
+}: {
+  data: PrototypeData;
+  landing: LandingContent;
+}) {
   const { active } = useNav();
   const Screen = SCREENS[active];
-  return <Screen data={data} />;
+  return <Screen data={data} landing={landing} />;
 }
 
 export function Prototype({
   data,
+  landing,
   initialUser,
 }: {
   data: PrototypeData;
+  landing: LandingContent;
   initialUser: AuthenticatedUser | null;
 }) {
   return (
     <NavProvider initialUser={initialUser}>
-      <PrototypeScreens data={data} />
+      <PrototypeScreens data={data} landing={landing} />
     </NavProvider>
   );
 }

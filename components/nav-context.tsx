@@ -27,6 +27,7 @@ export const SCREEN_IDS = [
   "gestion-clientes",
   "gestion-servicios",
   "gestion-usuarios",
+  "gestion-landing",
 ] as const;
 
 export type ScreenId = (typeof SCREEN_IDS)[number];
@@ -41,6 +42,7 @@ const ADMIN_ONLY_SCREENS = new Set<ScreenId>([
   "gestion-clientes",
   "gestion-servicios",
   "gestion-usuarios",
+  "gestion-landing",
 ]);
 
 const STAFF_SCREENS = new Set<ScreenId>(["gestion-citas"]);

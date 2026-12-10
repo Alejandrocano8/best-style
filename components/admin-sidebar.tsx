@@ -7,6 +7,7 @@ import {
   HomeIcon,
   ScissorsIcon,
   ShieldLockIcon,
+  SparklesIcon,
   UsersIcon,
 } from "@/components/icons";
 
@@ -34,6 +35,7 @@ export function AdminSidebar() {
       {link("gestion-citas", <CalendarIcon size={16} />, "Citas")}
       {link("gestion-clientes", <UsersIcon size={16} />, "Clientes")}
       {link("gestion-servicios", <ScissorsIcon size={16} />, "Servicios")}
+      {link("gestion-landing", <SparklesIcon size={16} />, "Contenido landing")}
       <div className="side-section-label">Sistema</div>
       {link("gestion-usuarios", <ShieldLockIcon size={16} />, "Usuarios y roles")}
       <div className="sidebar-foot">
